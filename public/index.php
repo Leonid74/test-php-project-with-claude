@@ -44,16 +44,20 @@ $pdo->exec(
 // --- Запись новой тестовой строки ---
 
 $stmt = $pdo->prepare('INSERT INTO test_records (message) VALUES (:message)');
+// ERRMODE_EXCEPTION гарантирует исключение вместо false, assert сужает тип для IDE
+assert($stmt instanceof PDOStatement);
 $stmt->execute([
     ':message' => 'Тестовая запись от ' . date('Y-m-d H:i:s'),
 ]);
 
 // --- Чтение всех записей (последние 10) ---
 
-/** @var array<int, array{id: string, message: string, created_at: string}> $records */
-$records = $pdo
-    ->query('SELECT id, message, created_at FROM test_records ORDER BY id DESC LIMIT 10')
-    ->fetchAll();
+$queryResult = $pdo->query(
+    'SELECT id, message, created_at FROM test_records ORDER BY id DESC LIMIT 10'
+);
+assert($queryResult instanceof PDOStatement);
+/** @var array<int, array{id: int, message: string, created_at: string}> $records */
+$records = $queryResult->fetchAll();
 
 ?>
 <!DOCTYPE html>
