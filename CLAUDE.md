@@ -30,3 +30,12 @@ ddev xdebug on/off  # Toggle Xdebug
 
 - `public/` — Web-accessible document root (entry point goes here)
 - `.ddev/` — DDEV configuration (Docker, Nginx, PHP, custom commands)
+
+## Стиль кода
+
+- PHPDoc и комментарии: **русский язык**
+- `declare(strict_types=1)` обязателен в каждом файле
+- Readonly-классы для всех DTO (PHP 8.2+)
+- Сервисы: только DI через конструктор, запрещён `new` внутри методов
+- Value Objects: иммутабельные, сравнение через `equals()`, не `==`
+- Тип `array` без уточнения запрещён — использовать `array<int, Entity>` или конкретный класс
