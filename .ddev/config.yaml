@@ -34,6 +34,12 @@ web_environment:
 
 corepack_enable: false
 
+host_db_port: "3306"
+
+hooks:
+  post-start:
+    - exec-host: "ddev auth ssh"
+
 # Версия Node.js (если нужен)
 #nodejs_version: "24"
 
@@ -312,8 +318,3 @@ corepack_enable: false
 # information on the commands that can be extended and the tasks you can define
 # for them. Example:
 #hooks:
-
-hooks:
-  post-start:
-    - exec-host: "ddev auth ssh"
-
